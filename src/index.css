@@ -19,7 +19,7 @@
 }
 
 body {
-  background-color: var(--bg-main);
+  background: linear-gradient(135deg, #bbf7d0 0%, #86efac 50%, #4ade80 100%);
   color: var(--text-dark);
   min-height: 100vh;
 }
