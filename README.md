@@ -1,16 +1,80 @@
-# React + Vite
+# 🌿 Brain Games (ระบบเกมพัฒนาสมอง 10 เกม)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+เว็บแอปพลิเคชันรวม **เกมพัฒนาสมอง 10 เกม** พัฒนาด้วย **React + Vite** ในโทนสีเขียว/เขียวอ่อน สบายตา พร้อมระบบเข้าสู่ระบบด้วยรหัสนักศึกษา 9 หลัก เมนูเลือกประเภทเกมผ่าน Navbar และระบบบันทึกคะแนนสูงสุด (High Score) แยกตามรหัสนักศึกษาอัตโนมัติลงใน `localStorage`
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ ฟีเจอร์หลัก (Features)
 
-## React Compiler
+- 🔐 **เข้าสู่ระบบด้วยรหัสนักศึกษา 9 หลัก** (ตรวจสอบความถูกต้องว่าเป็นตัวเลขครบ 9 หลักก่อนเข้าใช้งาน)
+- 🧭 **Navbar เลือกประเภทเกม** แบ่งหมวดหมู่ชัดเจน พร้อมแสดงรหัสนักศึกษาและปุ่มออกจากระบบ
+- 🖼️ **การ์ดเกมพร้อมไอคอน/รูปประกอบ** แสดงรายละเอียดเกมและสถิติสูงสุดบนการ์ด
+- 🏆 **ระบบบันทึกคะแนนสูงสุด (High Score)** แยกตามรหัสนักศึกษาแต่ละคนผ่าน `localStorage`
+- 🚀 **รองรับการ Deploy อัตโนมัติขึ้น GitHub Pages** ด้วย GitHub Actions Workflow
+- 📱 **Responsive Design** รองรับการแสดงผลทั้งบนคอมพิวเตอร์ แท็บเล็ต และมือถือ
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🎮 รายการเกมทั้ง 10 เกม
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 1. หมวดตรรกะ / คำนวณ (Logic)
+| # | ชื่อเกม | รายละเอียด | เกณฑ์สถิติ |
+| :-: | :--- | :--- | :--- |
+| 1 | 🧮 คิดเลขเร็ว | ตอบโจทย์บวก ลบ คูณ ให้ไวที่สุด | คะแนนสูงสุด (ยิ่งมากยิ่งดี) |
+| 2 | 🔢 ทายตัวเลข | เดาเลขปริศนา 1 - 100 ให้น้อยครั้งที่สุด | จำนวนครั้งน้อยสุด (ยิ่งน้อยยิ่งดี) |
+| 3 | 📈 ลำดับตัวเลข | หาตัวเลขถัดไปจากรูปแบบที่กำหนด | คะแนนสูงสุด (ยิ่งมากยิ่งดี) |
+
+### 2. หมวดความจำ (Memory)
+| # | ชื่อเกม | รายละเอียด | เกณฑ์สถิติ |
+| :-: | :--- | :--- | :--- |
+| 4 | 🃏 จับคู่ภาพ | เปิดแผ่นป้ายจับคู่สัญลักษณ์ให้ครบ | จำนวนครั้งน้อยสุด (ยิ่งน้อยยิ่งดี) |
+| 5 | 🎨 จำลำดับสี | กดปุ่มสีตามลำดับที่สว่างขึ้น | จำนวนรอบสูงสุด (ยิ่งมากยิ่งดี) |
+| 6 | 📚 จำคำศัพท์ | จำชุดคำที่ปรากฏ 3 วินาทีแล้วเลือกคำที่ถูกต้อง | คะแนนสะสมสูงสุด (ยิ่งมากยิ่งดี) |
+
+### 3. หมวดความเร็ว / สมาธิ (Speed)
+| # | ชื่อเกม | รายละเอียด | เกณฑ์สถิติ |
+| :-: | :--- | :--- | :--- |
+| 7 | 🧠 แยกสีกับคำ (Stroop) | เลือกสีของ "ตัวอักษร" ไม่ใช่ความหมายของคำ | คะแนนสูงสุด (ยิ่งมากยิ่งดี) |
+| 8 | ⚡ วัดปฏิกิริยา | คลิกทันทีที่หน้าจอเปลี่ยนเป็นสีเขียว | เวลาตอบสนองไวสุด `ms` (ยิ่งน้อยยิ่งดี) |
+| 9 | 🔍 หาตัวที่ต่าง | มองหาสัญลักษณ์ที่ต่างจากพวกในตาราง 4x4 | คะแนนสูงสุด (ยิ่งมากยิ่งดี) |
+| 10 | 🎯 คลิกเป้าหมาย | กดปุ่มเป้าสีเขียวให้ได้มากที่สุดภายใน 15 วินาที | คะแนนสูงสุด (ยิ่งมากยิ่งดี) |
+
+---
+
+## 🛠️ เทคโนโลยีที่ใช้ (Tech Stack)
+
+- **Frontend:** [React](https://react.dev/)
+- **Build Tool:** [Vite](https://vite.dev/)
+- **Styling:** Vanilla CSS (Green / Soft Green Theme ด้วย CSS Variables)
+- **Storage:** Browser `localStorage` (คีย์ `brain_games_scores_<studentId>`)
+- **CI/CD & Hosting:** GitHub Actions + GitHub Pages
+
+---
+
+## 📁 โครงสร้างโปรเจกต์ (Project Structure)
+
+```text
+brain-games/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml     # GitHub Actions สำหรับ Deploy ขึ้น GitHub Pages
+├── public/                # ไฟล์ Static (เช่น favicon.svg)
+├── src/
+│   ├── components/
+│   │   ├── Login.jsx      # หน้าเข้าสู่ระบบด้วยรหัสนักศึกษา 9 หลัก
+│   │   └── Navbar.jsx     # แถบเมนูเลือกประเภทเกม + ปุ่มออกจากระบบ
+│   ├── data/
+│   │   └── games.js       # ข้อมูลหมวดหมู่ ไอคอน และรายการเกมทั้ง 10 เกม
+│   ├── games/
+│   │   ├── LogicGames.jsx # เกมหมวดตรรกะ/คำนวณ (เกม 1-3)
+│   │   ├── MemoryGames.jsx# เกมหมวดความจำ (เกม 4-6)
+│   │   └── SpeedGames.jsx # เกมหมวดความเร็ว/สมาธิ (เกม 7-10)
+│   ├── utils/
+│   │   └── storage.js     # ฟังก์ชันอ่าน/บันทึกคะแนนสูงสุดลง localStorage
+│   ├── App.jsx            # จัดการ State หลัก หน้า Login, Navbar และการสลับเกม
+│   ├── index.css          # จัดการธีมสีเขียว/เขียวอ่อน และ Layout ทั้งหมด
+│   └── main.jsx           # จุดเริ่มต้นของแอปพลิเคชัน React
+├── index.html
+├── package.json
+├── vite.config.js         # ตั้งค่า Vite (base: './' สำหรับ GitHub Pages)
+└── README.md
