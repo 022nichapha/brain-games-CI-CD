@@ -1,6 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
+import { useRoundTimer, TimerBar } from '../components/TimerBar';
 
-// เกม 7: แยกสีกับคำ (Stroop)
+// เกม 7: แยกสีกับคำ (Stroop) - หมดเวลา 5 วิ = แพ้
 const STROOP = [
   { label: 'เขียว', code: '#16a34a' },
   { label: 'แดง', code: '#dc2626' },
@@ -16,8 +17,25 @@ export function StroopGame({ onScore }) {
   const [q, setQ] = useState(nextQ);
   const [score, setScore] = useState(0);
   const [msg, setMsg] = useState('');
+  const [gameOver, setGameOver] = useState(false);
+
+  const handleTimeout = useCallback(() => {
+    setGameOver(true);
+    setMsg(`⏰ หมดเวลา! (สีที่ถูกคือ ${q.color.label})`);
+  }, [q.color.label]);
+
+  const { timeLeft, resetTimer } = useRoundTimer(5, handleTimeout, !gameOver);
+
+  const restart = () => {
+    setScore(0);
+    setMsg('');
+    setGameOver(false);
+    setQ(nextQ());
+    resetTimer();
+  };
 
   const pick = (code) => {
+    if (gameOver) return;
     if (code === q.color.code) {
       const nextScore = score + 1;
       setScore(nextScore);
@@ -27,11 +45,25 @@ export function StroopGame({ onScore }) {
       setMsg('❌ ผิด! ลองดูสีตัวอักษรดีๆ');
     }
     setQ(nextQ());
+    resetTimer();
   };
+
+  if (gameOver) {
+    return (
+      <div className="game-box">
+        <div className="gameover-box">
+          <h3>💥 แพ้แล้ว! (หมดเวลา)</h3>
+          <p>{msg}<br />คะแนนที่ทำได้: <strong>{score}</strong></p>
+          <button className="btn" onClick={restart}>เริ่มเกมใหม่</button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="game-box">
       <p>เลือก <strong>สีของตัวอักษร</strong> (คะแนน: {score})</p>
+      <TimerBar timeLeft={timeLeft} duration={5} />
       <div className="big-text" style={{ color: q.color.code }}>{q.word}</div>
       <div className="choices">
         {STROOP.map((c) => (
@@ -45,9 +77,9 @@ export function StroopGame({ onScore }) {
   );
 }
 
-// เกม 8: วัดปฏิกิริยา
+// เกม 8: วัดปฏิกิริยา (คงเดิม)
 export function ReactionGame({ onScore }) {
-  const [state, setState] = useState('idle'); // idle | wait | go | early | done
+  const [state, setState] = useState('idle');
   const [ms, setMs] = useState(null);
   const startRef = useRef(0);
   const timerRef = useRef(null);
@@ -117,7 +149,7 @@ export function ReactionGame({ onScore }) {
   );
 }
 
-// เกม 9: หาตัวที่ต่าง
+// เกม 9: หาตัวที่ต่าง - หมดเวลา 5 วิ = แพ้
 export function OddGame({ onScore }) {
   const makeRound = () => {
     const pairs = [
@@ -135,22 +167,53 @@ export function OddGame({ onScore }) {
   const [round, setRound] = useState(makeRound);
   const [score, setScore] = useState(0);
   const [msg, setMsg] = useState('');
+  const [gameOver, setGameOver] = useState(false);
+
+  const handleTimeout = useCallback(() => {
+    setGameOver(true);
+    setMsg(`⏰ หมดเวลา! หา "${round.b}" ไม่ทัน`);
+  }, [round.b]);
+
+  const { timeLeft, resetTimer } = useRoundTimer(5, handleTimeout, !gameOver);
+
+  const restart = () => {
+    setScore(0);
+    setMsg('');
+    setGameOver(false);
+    setRound(makeRound());
+    resetTimer();
+  };
 
   const pick = (i) => {
+    if (gameOver) return;
     if (i === round.oddIdx) {
       const nextScore = score + 1;
       setScore(nextScore);
       onScore?.(nextScore, 'max');
       setMsg('✅ เจอแล้ว!');
       setRound(makeRound());
+      resetTimer();
     } else {
       setMsg('❌ ยังไม่ใช่ตัวที่ต่าง ลองดูใหม่นะ');
     }
   };
 
+  if (gameOver) {
+    return (
+      <div className="game-box">
+        <div className="gameover-box">
+          <h3>💥 แพ้แล้ว! (หมดเวลา)</h3>
+          <p>{msg}<br />คะแนนที่ทำได้: <strong>{score}</strong></p>
+          <button className="btn" onClick={restart}>เริ่มเกมใหม่</button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="game-box">
       <p>คะแนน: <strong>{score}</strong></p>
+      <TimerBar timeLeft={timeLeft} duration={5} />
       <div className="grid-4">
         {Array.from({ length: 16 }).map((_, i) => (
           <button key={i} className="tile-btn flipped" onClick={() => pick(i)}>
@@ -163,7 +226,7 @@ export function OddGame({ onScore }) {
   );
 }
 
-// เกม 10: คลิกเป้าหมาย
+// เกม 10: คลิกเป้าหมาย (คงเดิม)
 export function TargetGame({ onScore }) {
   const [time, setTime] = useState(15);
   const [score, setScore] = useState(0);

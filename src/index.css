@@ -269,3 +269,63 @@ body {
   margin-bottom: 0.5rem;
   border: 1px solid #86efac;
 }
+
+/* Round Timer Bar */
+.timer-wrapper {
+  max-width: 360px;
+  margin: 0.75rem auto 1rem;
+}
+
+.timer-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: var(--text-dark);
+}
+
+.timer-label.danger {
+  color: var(--danger);
+}
+
+.timer-track {
+  width: 100%;
+  height: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.timer-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.1s linear, background-color 0.2s;
+}
+
+.timer-fill.danger {
+  background: var(--danger);
+}
+
+/* Game Over Screen */
+.gameover-box {
+  background: #fef2f2;
+  border: 2px solid #fca5a5;
+  border-radius: 14px;
+  padding: 2rem 1.5rem;
+  max-width: 380px;
+  margin: 1rem auto;
+  text-align: center;
+}
+
+.gameover-box h3 {
+  color: var(--danger);
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.gameover-box p {
+  color: #7f1d1d;
+  margin-bottom: 1.25rem;
+}
